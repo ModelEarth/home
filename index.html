@@ -18,13 +18,6 @@ param.website = "dreamstudio"
 <link type="text/css" rel="stylesheet" href="/localsite/css/base.css" id="/localsite/css/base.css" />
 <script type="text/javascript" src="/localsite/js/localsite.js?showheader=true&&scope=country"></script>
 
-<!-- For GDC timelines -->
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<!-- ../localsite/timeline/js/earthscape.js -->
-<script src="../localsite/js/earthscape.js" type="text/javascript"></script>
-<!-- Location legend shared with localsite/timeline/. The script loads at the end of the body. -->
-<link type="text/css" rel="stylesheet" href="/localsite/css/timeline-legend.css" id="/localsite/css/timeline-legend.css" />
 
 <style>
   .navlink-about {
@@ -379,19 +372,19 @@ Add a swoop like: https://contra.com/p/cRk36Noe-humify-website-design
     -->
 
     <style>
-    .toggleDiv { 
+    #timelineEmbed .toogleDiv {
       background-color: #ddd;
       margin-bottom: 20px;
     }
-    .toggleDiv:hover {
+    #timelineEmbed .toogleDiv:hover {
       background-color: #e3e3e3;
       background-color: #eee;
     }
     /* Chart text and grid colors for dark mode are set in localsite/js/earthscape.js */
-    .dark .toggleDiv {
+    .dark #timelineEmbed .toogleDiv {
       background-color: var(--bg-card, #2b2926);
     }
-    .dark .toggleDiv:hover {
+    .dark #timelineEmbed .toogleDiv:hover {
       background-color: #33302c;
     }
     /* Locations legend between the two charts, from localsite/js/timeline-legend.js (shared with localsite/timeline/).
@@ -449,204 +442,14 @@ Add a swoop like: https://contra.com/p/cRk36Noe-humify-website-design
     .dark #bottom-legend .bottom-legend-more:hover { background: rgba(105,165,255,0.12); }
     </style>
 
-    <!-- Also update in localsite/timeline/
-    Style above is not used there.
-    -->
-
-<div id="timeline-nav" style="margin-bottom: 8px; font-family: Arial, sans-serif;"><!-- Links are populated here --></div>
-  
-  <script>
-    function updateTimelineNav() {
-      // Define all goals with their display names
-      const goals = [
-        { goal: "air", name: "Emissions" },
-        { goal: "health", name: "Health" },
-        { goal: "jobs", name: "Jobs", extra: "&scope=state" },
-        { goal: "economy", name: "Economy" },
-        { goal: "biodiverse", name: "Biodiversity" },
-        { goal: "population", name: "Population" }
-      ];
-  
-      // Get the current goal from the hash
-      const hash = window.location.hash;
-      const goalMatch = hash.match(/goal=([^&]+)/);
-      const currentGoal = goalMatch ? goalMatch[1] : "air"; // Default to "air"
-  
-      // Find the active goal object
-      const activeGoal = goals.find(g => g.goal === currentGoal) || goals[0];
-      //const inactiveGoals = goals.filter(g => g.goal !== currentGoal);
-  
-      const allGoals = goals;
-
-      // Clear the container
-      const container = document.getElementById('timeline-nav');
-      container.innerHTML = '';
-  
-      // Add the active goal first as "Timeline"
-      const activeElement = document.createElement('span');
-      activeElement.innerHTML = `<b>${activeGoal.name} Timeline</b>`;
-      //container.appendChild(activeElement);
-  
-      // Add the goals as links
-      allGoals.forEach((goal, index) => {
-        // Only add separator if not the first item
-        if (index > 0) {
-            const separator = document.createTextNode(' | ');
-            container.appendChild(separator);
-        }
-        
-        if (goal.goal === currentGoal) {
-            // Make current goal bold instead of linking it
-            const boldText = document.createElement('b');
-            boldText.textContent = goal.name;
-            boldText.style.marginLeft = '2px';
-            boldText.style.marginRight = '2px';
-            container.appendChild(boldText);
-        } else {
-            // Create link for other goals
-            const link = document.createElement('a');
-            link.href = `#goal=${goal.goal}${goal.extra || ''}`;
-            link.textContent = goal.name;
-            link.style.marginLeft = '2px';
-            link.style.marginRight = '2px';
-            link.style.textDecoration = 'none';
-            link.className = 'timeline-link';
-            container.appendChild(link);
-        }
-      });
-    }
-  
-    // Run on load and hash change
-    document.addEventListener('DOMContentLoaded', updateTimelineNav);
-    window.addEventListener('hashchange', updateTimelineNav);
-  </script>
-
-    <!--
-    <div id="relocatedStateMenu" style="float:left"></div>
-    -->
-
+    <!-- Styles above are for home only. The timeline is localsite/timeline/embed.js,
+    also used by project/goals/world/water/ -->
     <div class="hideMobile"><!-- until eCharts adjusted for mobile -->
-
-    <div style="overflow:visible;">
-      <div id="relocatedScopeMenu" style="float:left"></div>
-
-      <select id="entityId" style="display:none">
-          <option value="geoId/01">Alabama</option>
-          <option value="geoId/02">Alaska</option>
-          <option value="geoId/04">Arizona</option>
-          <option value="geoId/05">Arkansas</option>
-          <option value="geoId/06">California</option>
-          <option value="geoId/08">Colorado</option>
-          <option value="geoId/09">Connecticut</option>
-          <option value="geoId/10">Delaware</option>
-          <option value="geoId/11">District of Columbia</option>
-          <option value="geoId/12">Florida</option>
-          <option value="geoId/13">Georgia</option>
-          <option value="geoId/15">Hawaii</option>
-          <option value="geoId/16">Idaho</option>
-          <option value="geoId/17" selected>Illinois</option>
-          <option value="geoId/18">Indiana</option>
-          <option value="geoId/19">Iowa</option>
-          <option value="geoId/20">Kansas</option>
-          <option value="geoId/21">Kentucky</option>
-          <option value="geoId/22">Louisiana</option>
-          <option value="geoId/23">Maine</option>
-          <option value="geoId/24">Maryland</option>
-          <option value="geoId/25">Massachusetts</option>
-          <option value="geoId/26">Michigan</option>
-          <option value="geoId/27">Minnesota</option>
-          <option value="geoId/28">Mississippi</option>
-          <option value="geoId/29">Missouri</option>
-          <option value="geoId/30">Montana</option>
-          <option value="geoId/31">Nebraska</option>
-          <option value="geoId/32">Nevada</option>
-          <option value="geoId/33">New Hampshire</option>
-          <option value="geoId/34">New Jersey</option>
-          <option value="geoId/35">New Mexico</option>
-          <option value="geoId/36">New York</option>
-          <option value="geoId/37">North Carolina</option>
-          <option value="geoId/38">North Dakota</option>
-          <option value="geoId/39">Ohio</option>
-          <option value="geoId/40">Oklahoma</option>
-          <option value="geoId/41">Oregon</option>
-          <option value="geoId/42">Pennsylvania</option>
-          <option value="geoId/44">Rhode Island</option>
-          <option value="geoId/45">South Carolina</option>
-          <option value="geoId/46">South Dakota</option>
-          <option value="geoId/47">Tennessee</option>
-          <option value="geoId/48">Texas</option>
-          <option value="geoId/49">Utah</option>
-          <option value="geoId/50">Vermont</option>
-          <option value="geoId/51">Virginia</option>
-          <option value="geoId/53">Washington</option>
-          <option value="geoId/54">West Virginia</option>
-          <option value="geoId/55">Wisconsin</option>
-          <option value="geoId/56">Wyoming</option>
-          <option value="geoId/72">Puerto Rico</option>
-      </select>
-
-      <select id="chartVariable" style="max-width:400px;"></select>
-    </div>
-
-    <br>
-
-    <div style="overflow: auto;">
-      <div class="whichLinesHolder" style="float:left">
-        <label> <input value="showAll" type="radio" name="whichLines" />All </label>
-        <div style="display:none" class="scope-country">
-            <label> <input value="showSelected" type="radio" name="whichLines"/>11 Countries </label>
-        </div>
-        <div style="display:none" class="local">
-          <div style="display:none" class="scope-country">
-              <a id="countryListLink" href="#geoview=countries" onclick="handleCountryListClick()">Country List</a>
-          </div>
-        </div>
-        <label> <input value="showTop5" type="radio" name="whichLines" checked />Top 5 </label>
-        <label> <input value="showBottom5" type="radio" name="whichLines" />Bottom 5 </label>
-      </div>
-
-      <div id="perCapitaOptions" style="float:right">
-          <label> <input value="totals" type="radio" name="whichPer" checked  />Totals </label>
-          <label> <input value="percapita" type="radio" name="whichPer" />Per Capita </label>
-          <!--
-          <label> <input value="perarea" type="radio" name="whichPer" />Per Area </label>
-          -->
-      </div>
-    </div>
-
-    <div id="div1" class="toggleDiv">
-        <canvas id="timelineChart"></canvas>
-    </div>
-
-    <div id="bottom-legend" class="bottom-legend" style="display:none"><!-- Filled by localsite/js/timeline-legend.js --></div>
-
-    <div id="div2" class="toggleDiv">
-        <canvas id="lineAreaChart"></canvas>
-    </div>
-
-    <div style="float:right; margin-left:20px; min-width:350px;">
-      Collaborate on our <a href="../localsite/timeline">UN Goal Timeline Development</a>
-    </div>
-    <label>
-            <input type="radio" name="toogleChartType" value="div1"> Line Chart
-        </label>
-        <label>
-            <input type="radio" name="toogleChartType" value="div2"> Area Chart
-        </label>
-        <label>
-            <input type="radio" name="toogleChartType" value="both" checked> Both
-    </label>
-
-  </div><!-- /hideMobile -->
+      <div id="timelineEmbed" data-charts="both"></div>
+      <script src="/localsite/timeline/embed.js"></script>
+    </div><!-- /hideMobile -->
   </div>
 </div>
-<script>
-    // Add event listener to radio buttons to call toggleDivs() on change
-    // Has to reside after toogleChartType html above.
-    document.querySelectorAll('input[name="toogleChartType"]').forEach((radio) => {
-        radio.addEventListener('change', toggleDivs);
-    });
-</script>
 
 <!-- select=parent: a slide click shows the picture beside the "Ask an SI" prompt instead of opening a new tab -->
 <object type="text/html" class="swiper-section" data="/swiper/dist/index.html?select=parent" scrolling="no"></object>
@@ -740,84 +543,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 });
 
-// Has to wait for #relocatedScopeMenu
-// Later we'll run updateDcidSelectFromSheet before DOM load completes.
-
-// Copied from data-commons/docs/data/index.html, except for CUSTOM
-document.addEventListener('hashChangeEvent', function (elem) {
-    console.log("Home page detects URL hashChangeEvent");
-    let hash = getHash();
-    if (!hash.scope) {
-        hash.scope = "country"; // CUSTOM - country on home page
-    }
-    // Compare with the scope and goal last loaded, as localsite/timeline/ does. priorHash starts with the include's scope=country.
-    if (hash.scope + '|' + (hash.goal || '') !== window._timelineSheetView) {
-        const selectScope = document.getElementById("selectScope");
-        if (selectScope) {
-          selectScope.value = hash.scope;
-        }
-        updateDcidSelectFromSheet(hash.scope);
-    }
-}, false);
-document.addEventListener('DOMContentLoaded', () => {
-    let hash = getHash();
-    if (!hash.scope) {
-      hash.scope = "country" // Hack until we wait for scope
-    }
-    if (!hash.scope) {
-
-        //let selectScopeSelect = document.getElementById('selectScope');
-        hash.scope = document.getElementById('selectScope').options[document.getElementById('selectScope').selectedIndex].text;
-        //alert(hash.scope)
-    }
-    if (!hash.scope) {
-      // CUSTOM FIX IN home repo
-      hash.scope = "country"
-    }
-    updateDcidSelectFromSheet(hash.scope);
-
-    document.addEventListener('change', function(event) {
-        if (event.target.name === 'whichLines') {
-          console.log('whichLines changed to ' + event.target.value);
-          refreshTimeline();
-        }
-    });
-
-    document.getElementById('chartVariable').addEventListener('change', (event) => {
-
-        /*
-        let hash = getHash();
-        let scope = "county";
-        if (hash.scope) {
-            scope = hash.scope;
-        }
-
-        chartVariable = event.target.value;
-        chartText = document.getElementById('chartVariable').options[document.getElementById('chartVariable').selectedIndex].text;
-        getTimelineChart(scope, chartVariable, entityId, showAll, chartText);
-        */
-
-        refreshTimeline();
-    });
-
-    // State menu change
-    document.getElementById('entityId').addEventListener('change', (event) => {
-        //entityId = event.target.value;
-        refreshTimeline();
-    });
-    document.querySelectorAll('input[name="whichPer"]').forEach((radio) => {
-        radio.addEventListener('change', () => {
-            refreshTimeline(); // This will re-fetch emissions and population and update the chart
-        });
-    });
-});
-
 </script>
 <script src="/localsite/js/montage-prompt.js"></script>
-<script>
-// Visitors without a saved legend position see the locations under the chart
-window.timelineLegendDefaultPosition = 'below';
-</script>
-<script src="/localsite/js/timeline-legend.js" id="/localsite/js/timeline-legend.js"></script>
 </body>
 </html>
